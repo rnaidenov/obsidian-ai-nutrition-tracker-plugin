@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "node esbuild.config.mjs",
     "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
-    "test": "jest"
+    "test": "jest",
+    "test:live": "jest --config jest.live.config.js"
   },
   "keywords": [
     "obsidian",

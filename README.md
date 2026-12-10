@@ -98,6 +98,16 @@ Your data lives in your vault, in plain JSON — the rendered notes are a view, 
 
 **⚠️ Since 3.0.0**: editing the food cards or description in a meal note by hand no longer syncs back — meal notes are a one-way render of `meals.json`. Renaming a meal note in the file explorer still updates the meal's name. See [CHANGELOG.md](CHANGELOG.md) for the full list of breaking changes and how upgrading from 2.x works (it's automatic — the plugin migrates your existing food log notes into the JSON store the first time it loads, and backs up each note's original content to `{log folder}/.data/backup-{date}.md` before rewriting it).
 
+## 🧪 Tests
+
+`npm test` runs the unit tests. It makes no network call: `requestUrl`, `fetch`, `http` and `https` are blocked. OpenRouter answers come from `src/test-utils/openrouter-recordings/`.
+
+`npm run test:live` calls the real OpenRouter API and spends on the key. It reads `OPENROUTER_API_KEY` (and optional `OPENROUTER_MODEL`) from `.env`. Copy `.env.example` to `.env`. `.env` is gitignored. Without a key the command fails.
+
+`OPENROUTER_RECORD=1 npm run test:live` saves the live answer as a recording.
+
+`docs/parity-baseline.md` holds the test baseline of `v3`.
+
 ## 🎯 Features
 
 - 🤖 Multiple AI models (Claude, GPT, Gemini)

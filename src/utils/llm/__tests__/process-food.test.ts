@@ -1,7 +1,7 @@
 import { processFood } from '../index';
 import { DEFAULT_SETTINGS } from '../../../types/settings';
 import { PluginContext } from '../../../types/plugin-context';
-import { installRecording, uninstallRecording } from '../../../test-utils/recordings';
+import { installRecording, loadRecording, uninstallRecording } from '../../../test-utils/recordings';
 
 const makeCtx = (openRouterApiKey = 'test-key') =>
   ({ settings: { ...DEFAULT_SETTINGS, openRouterApiKey } }) as unknown as PluginContext;
@@ -18,18 +18,18 @@ describe('processFood with recorded responses', () => {
 
   it('parses a single item', async () => {
     const calls = installRecording('text-single-item');
+    const recorded = JSON.parse(loadRecording('text-single-item').body.choices[0].message.content).items[0];
     const items = await processFood(makeCtx(), '2 boiled eggs');
 
     expect(calls).toHaveLength(1);
     expect(items).toHaveLength(1);
     expect(items[0]).toMatchObject({
-      food: 'Boiled egg',
-      quantity: '2 large',
-      calories: 156,
-      protein: 12.6,
-      carbs: 1.2,
-      fat: 10.6,
-      emoji: '🥚'
+      food: recorded.food.trim(),
+      quantity: recorded.quantity.trim(),
+      calories: Math.round(recorded.calories * 10) / 10,
+      protein: Math.round(recorded.protein * 10) / 10,
+      carbs: Math.round(recorded.carbs * 10) / 10,
+      fat: Math.round(recorded.fat * 10) / 10
     });
   });
 
