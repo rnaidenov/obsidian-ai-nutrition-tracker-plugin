@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "source": "hand-written",
+    "written": "2026-12-10",
+    "model": "google/gemini-2.5-flash",
+    "description": "chicken caesar salad and a flat white",
+    "note": "Not from a real call. Built from OpenRouterResponse in src/utils/llm/openrouter-client.ts. Re-record with OPENROUTER_RECORD=1 npm run test:live."
+  },
+  "status": 200,
+  "body": {
+    "id": "gen-176538002-hwrittenrecording2",
+    "provider": "Google",
+    "model": "google/gemini-2.5-flash",
+    "object": "chat.completion",
+    "created": 1765380002,
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "STOP",
+        "message": {
+          "role": "assistant",
+          "content": "{\"items\":[{\"food\":\"Chicken Caesar salad\",\"quantity\":\"1 bowl (300g)\",\"calories\":440,\"protein\":32,\"carbs\":18,\"fat\":26,\"emoji\":\"🥗\"},{\"food\":\"Flat white\",\"quantity\":\"1 cup (160ml)\",\"calories\":120,\"protein\":6,\"carbs\":9,\"fat\":6,\"emoji\":\"☕\"}]}",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 420,
+      "completion_tokens": 96,
+      "total_tokens": 516
+    }
+  }
+}

@@ -26,6 +26,7 @@
     "node_modules",
     "**/*.test.ts",
     "__mocks__",
-    "src/test-utils"
+    "src/test-utils",
+    "harness"
   ]
 } 

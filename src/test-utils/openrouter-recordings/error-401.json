@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "source": "hand-written",
+    "written": "2026-12-10",
+    "model": "google/gemini-2.5-flash",
+    "description": "2 boiled eggs",
+    "note": "Not from a real call. Built from OpenRouterResponse in src/utils/llm/openrouter-client.ts. Re-record with OPENROUTER_RECORD=1 npm run test:live."
+  },
+  "status": 401,
+  "body": {
+    "error": {
+      "message": "No auth credentials found",
+      "code": 401
+    }
+  }
+}

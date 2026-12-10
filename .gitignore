@@ -45,3 +45,6 @@ data.json
 
 # Cursor IDE files
 .cursor/
+
+# Harness build output
+harness/dist/
