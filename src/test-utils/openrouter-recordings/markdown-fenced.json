@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "source": "hand-written",
+    "written": "2026-12-10",
+    "model": "google/gemini-2.5-flash",
+    "description": "2 boiled eggs",
+    "note": "Not from a real call. Built from OpenRouterResponse in src/utils/llm/openrouter-client.ts. Re-record with OPENROUTER_RECORD=1 npm run test:live."
+  },
+  "status": 200,
+  "body": {
+    "id": "gen-176538003-hwrittenrecording3",
+    "provider": "Google",
+    "model": "google/gemini-2.5-flash",
+    "object": "chat.completion",
+    "created": 1765380003,
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "STOP",
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"items\": [\n    {\n      \"food\": \"Boiled egg\",\n      \"quantity\": \"2 large\",\n      \"calories\": 156,\n      \"protein\": 12.6,\n      \"carbs\": 1.2,\n      \"fat\": 10.6,\n      \"emoji\": \"🥚\"\n    }\n  ]\n}\n```",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 412,
+      "completion_tokens": 84,
+      "total_tokens": 496
+    }
+  }
+}
