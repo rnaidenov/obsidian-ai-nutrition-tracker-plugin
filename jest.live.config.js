@@ -1,7 +1,8 @@
-const base = require('./jest.config.js');
+const { unit } = require('./jest.projects');
 
 module.exports = {
-  ...base,
+  ...unit,
+  displayName: 'live',
   testMatch: ['**/*.live.test.ts'],
   testPathIgnorePatterns: ['/node_modules/', '/lib/'],
   setupFiles: [],

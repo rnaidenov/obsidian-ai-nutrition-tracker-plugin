@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.jest.json",
+  "compilerOptions": {
+    "paths": {
+      "obsidian": ["./harness/obsidian-shim.ts"]
+    }
+  }
+}
