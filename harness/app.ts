@@ -98,8 +98,12 @@ export async function mountHarness({
     root.empty();
     const view = root.createDiv('harness-note');
     const basename = path.split('/').pop()?.replace(/\.md$/, '') ?? path;
-    view.createDiv({ cls: 'inline-title', text: basename });
-    renderNote(content, view.createDiv());
+    const noteEl = view.createDiv();
+    renderNote(content, noteEl);
+    const title = document.createElement('div');
+    title.className = 'inline-title';
+    title.textContent = basename;
+    noteEl.prepend(title);
   };
   const todayPath = () => `${settings.logStoragePath}/${getTodayString()}.md`;
 

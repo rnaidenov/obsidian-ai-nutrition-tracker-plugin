@@ -300,9 +300,30 @@ button.mod-cta:hover {
   font-size: 0.85em;
 }
 
+.harness-toolbar {
+  flex-wrap: wrap;
+}
+
+.harness-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 0.75em;
+  padding-right: 1em;
+  border-right: 1px solid var(--background-modifier-border);
+}
+
+.harness-toolbar-group:last-child {
+  border-right: none;
+}
+
 .harness-toolbar a {
-  color: var(--text-accent);
+  color: var(--text-muted);
   text-decoration: none;
+}
+
+.harness-toolbar a[aria-current="page"] {
+  color: var(--text-accent);
+  font-weight: 600;
 }
 
 .harness-error {
