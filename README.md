@@ -108,6 +108,8 @@ Your data lives in your vault, in plain JSON — the rendered notes are a view, 
 
 `docs/parity-baseline.md` holds the test baseline of `v3`.
 
+To see the plugin UI in a browser, run `npm run harness`. See [harness/README.md](harness/README.md).
+
 ## 🎯 Features
 
 - 🤖 Multiple AI models (Claude, GPT, Gemini)
