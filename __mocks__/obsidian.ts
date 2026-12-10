@@ -63,3 +63,38 @@ export class Vault {
     return [];
   }
 }
+
+export interface RequestUrlParam {
+  url: string;
+  method?: string;
+  contentType?: string;
+  body?: string | ArrayBuffer;
+  headers?: Record<string, string>;
+  throw?: boolean;
+}
+
+export interface RequestUrlResponse {
+  status: number;
+  headers: Record<string, string>;
+  text: string;
+  json: any;
+  arrayBuffer: ArrayBuffer;
+}
+
+export type RequestUrlHandler = (request: RequestUrlParam) => Promise<RequestUrlResponse>;
+
+let requestUrlHandler: RequestUrlHandler | null = null;
+
+export function setRequestUrlHandler(handler: RequestUrlHandler | null): void {
+  requestUrlHandler = handler;
+}
+
+export async function requestUrl(request: RequestUrlParam | string): Promise<RequestUrlResponse> {
+  const param: RequestUrlParam = typeof request === 'string' ? { url: request } : request;
+  if (requestUrlHandler) {
+    return requestUrlHandler(param);
+  }
+  throw new Error(
+    'Network call blocked in tests: requestUrl(' + param.url + '). Install a recorded response with installRecording() from src/test-utils/recordings.ts.'
+  );
+}
