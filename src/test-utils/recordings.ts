@@ -1,12 +1,10 @@
 import * as fs from 'fs';
 import * as path from 'path';
+import { Recording, toRequestUrlResponse } from './recording-format';
 import { requestUrl, setRequestUrlHandler, RequestUrlParam, RequestUrlResponse } from 'obsidian';
 
-export interface Recording {
-  meta: { source: 'hand-written' | 'live'; [key: string]: unknown };
-  status: number;
-  body: any;
-}
+export type { Recording };
+export { toRequestUrlResponse };
 
 export const RECORDINGS_DIR = path.join(__dirname, 'openrouter-recordings');
 
@@ -16,16 +14,6 @@ export function loadRecording(name: string, dir: string = RECORDINGS_DIR): Recor
     throw new Error(`Recording not found: ${name}.json (looked in ${dir})`);
   }
   return JSON.parse(fs.readFileSync(file, 'utf8')) as Recording;
-}
-
-export function toRequestUrlResponse(recording: Recording): RequestUrlResponse {
-  return {
-    status: recording.status,
-    headers: { 'content-type': 'application/json' },
-    text: JSON.stringify(recording.body),
-    json: recording.body,
-    arrayBuffer: new ArrayBuffer(0)
-  };
 }
 
 function makeHandler(name: string) {
