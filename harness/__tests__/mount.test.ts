@@ -1,6 +1,7 @@
 /** @jest-environment jsdom */
 import { MountResult, mountHarness } from '../app';
 import { LLM_INPUT, LONG_FOOD_NAME, LONG_MEAL_NAME, STATES, SURFACES, StateId, SurfaceId } from '../fixtures';
+import { sanitizeMealName } from '../../src/utils/file';
 
 let root: HTMLElement;
 let mounted: MountResult | null = null;
