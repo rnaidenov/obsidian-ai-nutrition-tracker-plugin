@@ -16,8 +16,11 @@ export const SURFACES = [
 
 export const STATES = ['empty-day', 'full-day', 'long-name', 'llm-error'] as const;
 
+export const THEMES = ['light', 'dark'] as const;
+
 export type SurfaceId = (typeof SURFACES)[number];
 export type StateId = (typeof STATES)[number];
+export type ThemeId = (typeof THEMES)[number];
 export type RecordingName = 'text-single-item' | 'error-401';
 
 export const RECORDINGS: Record<RecordingName, Recording> = {

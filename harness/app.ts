@@ -16,6 +16,7 @@ import {
   RECORDING_NAME,
   StateId,
   SurfaceId,
+  ThemeId,
   entriesFor,
   mealsFor,
   settingsFor,
@@ -28,6 +29,7 @@ export interface MountParams {
   state: StateId;
   root: HTMLElement;
   now?: Date;
+  theme?: ThemeId;
 }
 
 export interface MountResult {
@@ -68,8 +70,16 @@ async function seed(ctx: PluginContext, state: StateId, surface: SurfaceId): Pro
   }
 }
 
-export async function mountHarness({ surface, state, root, now = HARNESS_NOW }: MountParams): Promise<MountResult> {
+export async function mountHarness({
+  surface,
+  state,
+  root,
+  now = HARNESS_NOW,
+  theme = 'light',
+}: MountParams): Promise<MountResult> {
   const restoreClock = fixClock(now);
+  document.body.classList.remove('theme-light', 'theme-dark');
+  document.body.classList.add(`theme-${theme}`);
   let unmounted = false;
 
   const memory = createMemoryVault();
@@ -213,6 +223,7 @@ export async function mountHarness({ surface, state, root, now = HARNESS_NOW }: 
       document.body.querySelector('.notice-container')?.remove();
       setRequestUrlHandler(null);
       restoreClock();
+      document.body.classList.remove('theme-light', 'theme-dark');
       delete document.body.dataset.harnessReady;
     },
   };

@@ -1,0 +1,315 @@
+@import "../styles.css";
+
+body.theme-light {
+  --color-base-00: #ffffff;
+  --color-base-05: #fcfcfc;
+  --color-base-10: #fafafa;
+  --color-base-20: #f6f6f6;
+  --color-base-25: #efefef;
+  --color-base-30: #e4e4e4;
+  --color-base-35: #dadada;
+  --color-base-40: #bdbdbd;
+  --color-base-50: #ababab;
+  --color-base-60: #707070;
+  --color-base-70: #5c5c5c;
+  --color-base-100: #222222;
+  --color-red: #e93147;
+  --color-orange: #ec7500;
+  --color-yellow: #e0ac00;
+  --color-green: #08b94e;
+  --accent-h: 258;
+  --accent-s: 88%;
+  --accent-l: 66%;
+  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --color-accent-1: hsl(calc(var(--accent-h) - 3), calc(var(--accent-s) * 1.02), calc(var(--accent-l) * 1.15));
+  --color-accent-2: hsl(calc(var(--accent-h) - 5), calc(var(--accent-s) * 1.05), calc(var(--accent-l) * 1.29));
+  --color-accent-rgb: 138, 92, 245;
+  --background-primary: var(--color-base-00);
+  --background-secondary: var(--color-base-20);
+  --background-modifier-border: var(--color-base-30);
+  --background-modifier-border-hover: var(--color-base-35);
+  --background-modifier-hover: rgba(0, 0, 0, 0.075);
+  --text-normal: var(--color-base-100);
+  --text-muted: var(--color-base-70);
+  --text-faint: var(--color-base-50);
+  --text-accent: var(--color-accent);
+  --text-on-accent: #ffffff;
+  --interactive-normal: var(--color-base-00);
+  --interactive-hover: var(--color-base-10);
+  --interactive-accent: var(--color-accent);
+  --interactive-accent-hover: var(--color-accent-1);
+  --font-interface: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --font-text: var(--font-interface);
+}
+
+body.theme-dark {
+  --color-base-00: #1c1c1c;
+  --color-base-05: #212121;
+  --color-base-10: #232323;
+  --color-base-20: #282828;
+  --color-base-25: #2e2e2e;
+  --color-base-30: #333333;
+  --color-base-35: #3f3f3f;
+  --color-base-40: #555555;
+  --color-base-50: #666666;
+  --color-base-60: #999999;
+  --color-base-70: #b3b3b3;
+  --color-base-100: #dadada;
+  --color-red: #fb464c;
+  --color-orange: #e9973f;
+  --color-yellow: #e0de71;
+  --color-green: #44cf6e;
+  --accent-h: 258;
+  --accent-s: 88%;
+  --accent-l: 66%;
+  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --color-accent-1: hsl(calc(var(--accent-h) - 3), calc(var(--accent-s) * 1.02), calc(var(--accent-l) * 1.15));
+  --color-accent-2: hsl(calc(var(--accent-h) - 5), calc(var(--accent-s) * 1.05), calc(var(--accent-l) * 1.29));
+  --color-accent-rgb: 138, 92, 245;
+  --background-primary: var(--color-base-00);
+  --background-secondary: var(--color-base-20);
+  --background-modifier-border: var(--color-base-30);
+  --background-modifier-border-hover: var(--color-base-35);
+  --background-modifier-hover: rgba(255, 255, 255, 0.075);
+  --text-normal: var(--color-base-100);
+  --text-muted: var(--color-base-70);
+  --text-faint: var(--color-base-50);
+  --text-accent: var(--color-accent);
+  --text-on-accent: #ffffff;
+  --interactive-normal: var(--color-base-35);
+  --interactive-hover: var(--color-base-40);
+  --interactive-accent: var(--color-accent);
+  --interactive-accent-hover: var(--color-accent-1);
+  --font-interface: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --font-text: var(--font-interface);
+}
+
+body {
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-family: var(--font-interface);
+  margin: 0;
+}
+
+.modal-container {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.modal {
+  position: relative;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  padding: 1em 1.25em;
+  width: min(560px, 92vw);
+  max-height: 85vh;
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+.modal-close-button {
+  position: absolute;
+  top: 0.5em;
+  right: 0.75em;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.modal-title {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  border-top: 1px solid var(--background-modifier-border);
+  padding: 0.75em 0;
+}
+
+.setting-item-heading {
+  border-top: none;
+  font-weight: 700;
+}
+
+.setting-item-info {
+  flex: 1;
+}
+
+.setting-item-name {
+  color: var(--text-normal);
+}
+
+.setting-item-description {
+  color: var(--text-muted);
+  font-size: 0.8em;
+}
+
+.setting-item-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+input[type=text],
+input[type=password],
+textarea,
+select.dropdown {
+  background: var(--interactive-normal);
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 0.4em 0.6em;
+  font-family: inherit;
+  font-size: 0.9em;
+}
+
+input[type=text]:hover,
+input[type=password]:hover,
+textarea:hover,
+select.dropdown:hover {
+  border-color: var(--background-modifier-border-hover);
+}
+
+button {
+  background: var(--interactive-normal);
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 0.4em 0.9em;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--interactive-hover);
+}
+
+button.mod-cta {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: transparent;
+}
+
+button.mod-cta:hover {
+  background: var(--interactive-accent-hover);
+}
+
+.checkbox-container {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--background-modifier-border);
+  cursor: pointer;
+}
+
+.checkbox-container::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text-on-accent);
+  transition: transform 0.15s;
+}
+
+.checkbox-container.is-enabled {
+  background: var(--interactive-accent);
+}
+
+.checkbox-container.is-enabled::after {
+  transform: translateX(18px);
+}
+
+.suggestion-container {
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.suggestion-item {
+  padding: 0.4em 0.6em;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.suggestion-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.notice-container {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notice {
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  padding: 0.6em 1em;
+}
+
+.markdown-preview-view {
+  padding: 1em 2em;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.inline-title {
+  font-size: 2em;
+  font-weight: 700;
+  margin-bottom: 0.5em;
+}
+
+.vertical-tab-content-container,
+.vertical-tab-content {
+  padding: 1em 2em;
+  max-width: 750px;
+}
+
+.harness-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 0.4em 1em;
+  background: var(--background-secondary);
+  border-bottom: 1px solid var(--background-modifier-border);
+  font-size: 0.85em;
+}
+
+.harness-toolbar a {
+  color: var(--text-accent);
+  text-decoration: none;
+}
+
+.harness-error {
+  white-space: pre-wrap;
+  margin: 1em;
+  padding: 0.75em 1em;
+  border: 1px solid var(--color-red);
+  border-radius: 6px;
+  color: var(--color-red);
+}
